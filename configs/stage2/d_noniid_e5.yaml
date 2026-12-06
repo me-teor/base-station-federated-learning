@@ -1,0 +1,5 @@
+extends: d_noniid_e1.yaml
+experiment:
+  name: stage2-d-noniid-e5
+training:
+  local_epochs: 5

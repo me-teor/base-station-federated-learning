@@ -1,0 +1,14 @@
+extends: fedeff_static.yaml
+
+experiment:
+  name: stage5b-fedeff-analytic
+
+training:
+  enabled: false
+
+simulation:
+  training_resource_model: false
+
+analysis:
+  strong_config: ../stage4/b_heterogeneous.yaml
+  edf_values: [0.1, 0.3, 0.5, 0.7, 0.9, 1.0]

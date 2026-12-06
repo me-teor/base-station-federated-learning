@@ -1,0 +1,20 @@
+extends: ../base.yaml
+
+experiment:
+  name: stage3b-cifar-fedavg-e1
+  group: CIFAR-10 / Quantity Skew
+
+data:
+  train_subset: 120
+  validation_subset: 500
+  download: false
+  partition:
+    kind: quantity_skew
+    client_weights: [1, 2]
+
+training:
+  enabled: true
+  clients: 2
+  rounds: 3
+  batch_size: 16
+  local_epochs: 1

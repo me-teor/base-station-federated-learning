@@ -1,0 +1,12 @@
+extends: fedeff_static.yaml
+
+experiment:
+  name: stage5b-fedeff-dynamic
+  group: CIFAR-10 / FedEff dynamic extension
+
+fedeff:
+  mode: dynamic
+
+simulation:
+  events:
+    - {round: 3, client_id: 1, uplink: raised}

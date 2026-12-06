@@ -1,0 +1,12 @@
+extends: a_identical.yaml
+
+experiment:
+  name: stage4-c-bandwidth
+
+simulation:
+  label: C Bandwidth only
+  resources:
+    clients:
+      - {uplink: high, downlink: high, compute: medium}
+      - {uplink: medium, downlink: medium, compute: medium}
+      - {uplink: low, downlink: low, compute: medium}

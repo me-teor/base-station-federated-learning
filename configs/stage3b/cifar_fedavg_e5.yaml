@@ -1,0 +1,7 @@
+extends: cifar_fedavg_e1.yaml
+
+experiment:
+  name: stage3b-cifar-fedavg-e5
+
+training:
+  local_epochs: 5

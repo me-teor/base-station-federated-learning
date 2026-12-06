@@ -1,0 +1,19 @@
+extends: cifar_fedavg_e5.yaml
+
+experiment:
+  name: stage3b-cifar-fedstop-emax5
+  algorithm: fedstop
+
+# Fixed before the stage run, transferred from the geometric CIFAR-10
+# alpha=0.1 row of FedStop v1 Table S6.
+fedstop:
+  profile: geometric
+  lambda: 0.029
+  shape_prior: 0.302
+  shape_prior_std: 0.160
+  drift_prior: 0.118
+  history_window: 4
+  min_informative_rounds: 3
+  shape_prior_strength: 2.0
+  drift_prior_strength: 2.0
+  grid_points: 200

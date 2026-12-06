@@ -1,0 +1,5 @@
+extends: synthetic_fedavg.yaml
+
+experiment:
+  name: stage3a-synthetic-fednova
+  algorithm: fednova

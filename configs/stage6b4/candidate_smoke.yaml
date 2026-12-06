@@ -1,0 +1,75 @@
+# Frozen small integration matrix, not the formal ablation.
+seed: 42
+device: cuda
+cpu_threads: 2
+opportunities: 3
+max_opportunities: 20
+data: {root: data/raw/cifar10, training: 960, validation: 500, clients: 3}
+training: {batch_size: 32, learning_rate: 0.01, max_epochs: 5}
+budget:
+  edf: 0.5
+  baseline_epochs: 5
+  rho_min: 0.6
+  rb_k_max: 2
+  minimum_long_term_participation: 0.3
+  communication_budget_bytes: 10000000000
+  round_deadline_seconds: null
+  aggregation_time_seconds: 0.05
+  control_delay_seconds: 0
+  shared_control_bytes: 0
+  exclusive_control_bytes: 0
+  skip_idle_seconds: 0.5
+monitoring:
+  gain_stop_enabled: false
+  validation_source: outputs/simulations/stage6b3b-20261130T155240Z-d204/natural_gain_coverage.csv
+  preliminary_cost_source: outputs/simulations/stage6b3a-20261130T103607Z-d7a1/monitor_cost_calibration.csv
+  budget_upper_seconds: 0.1
+  predictor: {shape: 0.302, drift_prior: 0.118, shrinkage: 2, drift_price: 0.029}
+resources:
+  reference_seconds_per_step: 0.027359517499917274
+  compute_multipliers: {low: 1, medium: 2, high: 4}
+  uplink_mbps: {severe: 2.5, very_low: 5, low: 20, weak: 22, mid: 24, normal: 25, fast: 50, improved: 60}
+  downlink_mbps: {very_low: 10, low: 20, normal: 35, mid: 38, weak: 45, fast: 50}
+  fixed_latency_seconds: 0.02
+  failure_timeout_seconds: 2
+resource_profiles:
+  static:
+    - {uplink: normal, downlink: normal, compute: medium}
+    - {uplink: normal, downlink: normal, compute: medium}
+    - {uplink: normal, downlink: normal, compute: medium}
+  weak:
+    - {uplink: normal, downlink: normal, compute: high}
+    - {uplink: mid, downlink: mid, compute: medium}
+    - {uplink: weak, downlink: weak, compute: low}
+  strong:
+    - {uplink: fast, downlink: fast, compute: high}
+    - {uplink: low, downlink: low, compute: medium}
+    - {uplink: very_low, downlink: very_low, compute: low}
+scenarios:
+  static_iid: {profile: static}
+  weak_heterogeneity: {profile: weak}
+  strong_heterogeneity: {profile: strong}
+  temporary_unavailability:
+    profile: weak
+    events:
+      - {round: 2, client_id: 2, uplink_available: false, downlink_available: false}
+      - {round: 3, client_id: 2, uplink_available: true, downlink_available: true}
+  bottleneck_bandwidth_drop:
+    profile: strong
+    events:
+      - {round: 2, client_id: 2, uplink: severe}
+      - {round: 3, client_id: 2, uplink: very_low}
+  non_bottleneck_improvement:
+    profile: strong
+    events:
+      - {round: 2, client_id: 0, uplink: improved}
+      - {round: 3, client_id: 0, uplink: fast}
+arms:
+  R0-M0-AVG: {policy: R0, monitor: M0, aggregation: AVG}
+  RA-M0-AVG: {policy: A, monitor: M0, aggregation: AVG}
+  RB-B1-M0-AVG: {policy: B1, monitor: M0, aggregation: AVG}
+  RB-B2-M0-AVG: {policy: B2, monitor: M0, aggregation: AVG}
+  RA-MB-Observe-AVG: {policy: A, monitor: MB-Observe, aggregation: AVG}
+  RB-B2-MB-Observe-AVG: {policy: B2, monitor: MB-Observe, aggregation: AVG}
+  RA-MB-Observe-NOVA: {policy: A, monitor: MB-Observe, aggregation: NOVA}
+  RB-B2-MB-Observe-NOVA: {policy: B2, monitor: MB-Observe, aggregation: NOVA}

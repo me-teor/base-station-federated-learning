@@ -1,0 +1,5 @@
+extends: cifar_fedavg_e5.yaml
+
+experiment:
+  name: stage3b-cifar-fednova-e5
+  algorithm: fednova

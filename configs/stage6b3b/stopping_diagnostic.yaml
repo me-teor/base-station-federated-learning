@@ -1,0 +1,24 @@
+# Paired local stopping diagnostic. Freeze before reading measured outcomes.
+seed: 81631
+device: cuda
+cpu_threads: 2
+data:
+  cifar10_root: data/raw/cifar10
+  exclude_monitoring_indices: outputs/simulations/stage6b3a-20261130T103607Z-d7a1/development_indices.npz
+  excluded_server_validation_seed: 42
+  split_seed: 660319
+  clients: 3
+  samples_per_client: 320
+  alpha: 0.5
+training:
+  batch_size: 32
+  learning_rate: 0.01
+  max_epochs: 5
+  global_local_epochs: 2
+  checkpoint_rounds: {early: 2, middle: 8, later: 18}
+monitoring:
+  batch_size: 32
+  subset_size: 64
+  small_client_fraction: 0.5
+  near_zero_epsilon: 0.01
+  predictor: {shape: 0.302, drift_prior: 0.118, shrinkage: 2, drift_price: 0.029}

@@ -1,0 +1,10 @@
+extends: a_identical.yaml
+
+experiment:
+  name: stage4-e-joint
+
+simulation:
+  label: E Joint changes
+  representative_round: 2
+  events:
+    - {round: 2, client_id: 2, uplink: low, downlink: low, compute: low, load_factor: 2}

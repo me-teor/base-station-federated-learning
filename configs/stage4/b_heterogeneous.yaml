@@ -1,0 +1,12 @@
+extends: a_identical.yaml
+
+experiment:
+  name: stage4-b-heterogeneous
+
+simulation:
+  label: B Heterogeneous
+  resources:
+    clients:
+      - {uplink: high, downlink: high, compute: high}
+      - {uplink: medium, downlink: medium, compute: medium}
+      - {uplink: low, downlink: low, compute: low}

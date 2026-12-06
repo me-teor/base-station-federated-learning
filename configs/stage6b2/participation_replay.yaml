@@ -1,0 +1,40 @@
+# Artificial synchronous events; no model, dataset, or optimizer is loaded.
+opportunities: 20
+local_epochs: 1
+batch_size: 16
+idle_seconds_on_skip: 0.5
+failed_aggregations: [16]
+budget:
+  edf: 0.5
+  baseline_epochs: 2
+  max_local_epochs: 3
+  rho_min: 0.6
+  k_max: 2
+  communication_budget_bytes: 30000000
+  round_deadline_seconds: null
+  aggregation_time_seconds: 0.05
+  control_delay_seconds: 0.02
+  monitor_mode: M0
+  monitor_cost_status: preliminary
+  monitor_budget_upper_seconds: 0
+  shared_control_bytes: 16
+  selection_seed: 42
+resources:
+  online: true
+  uplink_rate_mbps: 8
+  downlink_rate_mbps: 16
+  uplink_latency_seconds: 0.02
+  downlink_latency_seconds: 0.02
+  model_upload_bytes: 400000
+  model_download_bytes: 400000
+  exclusive_control_bytes: 8
+clients:
+  - {client_id: 0, minimum_participation: 0.5, sigma_seconds_per_epoch: 0.55, labels: [18, 2, 0]}
+  - {client_id: 1, minimum_participation: 0.5, sigma_seconds_per_epoch: 0.65, labels: [10, 20, 0]}
+  - {client_id: 2, minimum_participation: 0.6, sigma_seconds_per_epoch: 0.75, labels: [0, 10, 40]}
+resource_events:
+  - {client_id: 2, first: 4, last: 11, changes: {online: false}}
+  - {client_id: 2, first: 12, last: 14, changes: {sigma_seconds_per_epoch: 6.0}}
+  - {client_id: 1, first: 5, last: 5, changes: {downlink_available: false}}
+  - {client_id: 1, first: 8, last: 8, changes: {downlink_available: false}}
+  - {client_id: 1, first: 11, last: 11, changes: {downlink_available: false}}

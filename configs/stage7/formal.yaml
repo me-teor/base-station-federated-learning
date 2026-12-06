@@ -1,0 +1,184 @@
+# Frozen protocol for review. This manifest does not launch Stage 7B.
+stage: 7A
+status: final_protocol_frozen_pending_training_authorization
+formal_training_authorized: false
+formal_seeds: [7211, 7213, 7219, 7229, 7237]
+data:
+  source: cifar10_official_train_only
+  root: data/raw/cifar10
+  training_samples: 5000
+  validation_samples: 1000
+  registered_clients: 10
+  training_samples_per_client: 500
+  validation_samples_per_client: 100
+  partitions:
+    iid: {kind: iid, alpha: null}
+    label_skew_05: {kind: label_skew, alpha: 0.5}
+  split_indices_manifest: outputs/simulations/stage7a-20261201T045233Z-ee10/indices/manifest.json
+  split_indices_manifest_sha256: '12fc17f7a74c235af9ccd1eb487703b9beb11e80792d6df2ea60cc5e0fed9acf'
+  official_test_for_tuning: false
+  official_test_for_this_protocol: false
+training:
+  model: CIFAR-ResNet18
+  optimizer: SGD
+  batch_size: 32
+  learning_rate: 0.01
+  momentum: 0.0
+  weight_decay: 0.0
+  max_epochs: 5
+  keep_partial_batch: true
+  device: cuda
+  cpu_threads: 2
+  deterministic: true
+  batch_order_seed: 'formal_seed + 131 * opportunity_id + client_id'
+  opportunities: 100
+  initialization: same_seed_and_full_state_sha256_including_batchnorm
+budget:
+  edf: 0.5
+  baseline_epochs: 5
+  rho_min: 0.6
+  rb_k_max: 7
+  minimum_long_term_participation: 0.3
+  communication_budget_bytes: 90000000000
+  round_deadline_seconds: null
+  aggregation_time_seconds: 0.05
+  control_delay_seconds: 0.0
+  skip_idle_seconds: 0.5
+  shared_control_bytes: 0
+  exclusive_control_bytes: 0
+  fedeff_control_bytes: actual_serialized_dispatch_counted_separately
+monitoring:
+  mode_status: preliminary
+  gain_stop_enabled: false
+  gain_stop_validation_status: insufficient_natural_nonpositive_coverage
+  cohort: 500_samples_per_client_batch32_rtx4060_laptop
+  calibration_curve_path: outputs/simulations/stage7a-20261201T045233Z-ee10/monitor_cost_calibration.csv
+  calibration_curve_sha256: '5b32ef2d26ed3212c1cf62500362054a62b70c28aec2894a5a8e3d6c0f65323b'
+  main_curve_multiplier: 2.0
+  budget_sensitivity_multipliers: [0.5, 1.0, 2.0]
+  per_client_monitor_limit_seconds: 0.1
+  predictor: {shape: 0.302, drift_prior: 0.118, shrinkage: 2, drift_price: 0.029}
+resources:
+  reference_seconds_per_step: 0.031203359374785578
+  compute_multipliers: {low: 1, medium: 2, high: 4}
+  uplink_mbps: {fast: 50, improved: 65, normal: 25, mid: 24, slow_mid: 20, slow: 5, bottleneck: 4, impaired: 2.5}
+  downlink_mbps: {fast: 50, normal: 35, mid: 20, slowed_mid: 15, slow: 10}
+  fixed_latency_seconds: 0.02
+  failure_timeout_seconds: 2
+resource_profiles:
+  homogeneous:
+    - {count: 10, uplink: normal, downlink: normal, compute: low}
+  weak:
+    - {count: 4, uplink: normal, downlink: normal, compute: low}
+    - {count: 6, uplink: mid, downlink: normal, compute: low}
+  strong:
+    - {count: 4, uplink: fast, downlink: fast, compute: high}
+    - {count: 4, uplink: slow_mid, downlink: mid, compute: medium}
+    - {count: 1, uplink: slow, downlink: slow, compute: low}
+    - {count: 1, uplink: bottleneck, downlink: slow, compute: low}
+scenarios:
+  static_homogeneous: {profile: homogeneous, events: []}
+  weak_communication: {profile: weak, events: []}
+  strong_communication: {profile: strong, events: []}
+  bottleneck_uplink_drop_recover:
+    profile: strong
+    events:
+      - {round: 25, client_id: 9, uplink: impaired}
+      - {round: 60, client_id: 9, uplink: bottleneck}
+  non_bottleneck_uplink_improves:
+    profile: strong
+    events:
+      - {round: 25, client_id: 0, uplink: improved}
+      - {round: 60, client_id: 0, uplink: fast}
+  bottleneck_compute_slows:
+    profile: strong
+    events:
+      - {round: 25, client_id: 9, load_factor: 4}
+      - {round: 60, client_id: 9, load_factor: 1}
+  simultaneous_changes:
+    profile: strong
+    events:
+      - {round: 25, client_id: 0, uplink: improved}
+      - {round: 25, client_id: 4, downlink: slowed_mid}
+      - {round: 25, client_id: 9, uplink: impaired, load_factor: 4}
+      - {round: 60, client_id: 0, uplink: fast}
+      - {round: 60, client_id: 4, downlink: mid}
+      - {round: 60, client_id: 9, uplink: bottleneck, load_factor: 1}
+arms:
+  FedAvg: {dispatch: fixed, fixed_epochs: 3, monitor: M0, aggregation: AVG}
+  FedEff-Capped: {dispatch: fedeff, initial_epochs: 1, max_epochs: 5, mode: dynamic, monitor: M0, aggregation: AVG}
+  RA-M0-AVG: {dispatch: A, monitor: M0, aggregation: AVG}
+  RB-B1-M0-AVG: {dispatch: B1, monitor: M0, aggregation: AVG}
+  RB-B2-M0-AVG: {dispatch: B2, monitor: M0, aggregation: AVG}
+  RA-MB-Observe-AVG: {dispatch: A, monitor: MB-Observe, aggregation: AVG}
+  RB-B2-MB-Observe-NOVA: {dispatch: B2, monitor: MB-Observe, aggregation: NOVA}
+numerical_sentinel:
+  label: FedNova-E3
+  execution_scope: independent_development_single_aggregation
+  source_seed: 7129
+  source_partition: iid
+  opportunity_id: 1
+  paired_reference: FedAvg
+  dispatch: fixed
+  fixed_epochs: 3
+  expected_steps_per_client: 48
+  monitor: M0
+  aggregation: NOVA
+  floating_trainable_atol: 0.0000005
+  floating_trainable_rtol: 0.000001
+  exact_buffers: true
+final_review_artifacts: outputs/simulations/stage7a-final-20261201T062019Z-f4c2
+execution_batches:
+  7B-0:
+    scope: interface_and_pairing_check_after_authorization
+    seeds: [7211]
+    partitions: [label_skew_05]
+    scenarios: [static_homogeneous]
+    interface_check_opportunities: 2
+    included_in_formal_statistics: false
+  7B-1:
+    scope: primary_matrix
+    seeds: all_formal
+    partitions: [label_skew_05]
+    scenarios: [strong_communication]
+  7B-2:
+    scope: remaining_label_skew_resources
+    seeds: all_formal
+    partitions: [label_skew_05]
+    scenarios: [static_homogeneous, weak_communication, bottleneck_uplink_drop_recover, non_bottleneck_uplink_improves, bottleneck_compute_slows, simultaneous_changes]
+  7B-3:
+    scope: iid_secondary
+    seeds: all_formal
+    partitions: [iid]
+    scenarios: all_frozen
+  7B-4:
+    scope: separately_approved_expanded_ablations
+    included_in_primary_statistics: false
+    planned_controls: [monitor_multiplier_sensitivity, R0_RA_common_initialization, RB_B2_monitor_aggregation_isolation]
+endpoints:
+  accuracy_target: 0.25
+  pilot_threshold_source: outputs/simulations/stage7a-20261201T045233Z-ee10/pilot/threshold_reach.csv
+  pilot_threshold_sha256: '89baf39aaa2e141262bbba3128477eed81266cd7bbc5f7251621bf1f0593feea'
+  primary: {metric: accuracy, simulated_time_seconds: 1500, pair: [RB-B2-M0-AVG, RB-B1-M0-AVG]}
+  matched_aggregations: [30, 60, 100]
+  matched_simulated_seconds: [500, 1500, 3000]
+  matched_total_bytes: [10000000000, 30000000000, 60000000000]
+  matched_sgd_steps: [2000, 6000, 12000]
+  per_aggregation: [accuracy, loss, macro_f1, balanced_accuracy]
+  at_matched_endpoint: [worst_client_accuracy, label_tv, participation_rate, longest_consecutive_exclusion]
+  targets: [time_to_accuracy, communication_to_accuracy, right_censoring]
+statistics:
+  seed_count: 5
+  mean_std_sample_ddof: 1
+  pairing: within_seed_partition_scenario
+  paired_bootstrap: {confidence: 0.95, resamples: 10000, seed: 7319, unit: paired_seed, use_for: primary_jointly_observed_continuous_endpoint}
+  cross_scenario_pooling: false
+  replicate_unit: paired_randomization_seed
+  source_image_overlap: audited_and_preserved
+  bootstrap_interpretation: descriptive_conditioned_on_frozen_source_pools
+  maintain_primary_if_interval_crosses_zero: true
+  primary_stratum: {partition: label_skew_05, scenario: strong_communication}
+  preemptive_unreviewed_arm_removal: false
+  beyond_common_support: missing
+  target_non_event: right_censored
+  missing_seed_intervals_below: 5

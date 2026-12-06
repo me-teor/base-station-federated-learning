@@ -1,0 +1,6 @@
+extends: c_iid_e1.yaml
+experiment:
+  name: stage2-d-iid-e1
+  group: D / IID
+training:
+  rounds: 10

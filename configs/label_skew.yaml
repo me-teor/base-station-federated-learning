@@ -1,0 +1,9 @@
+extends: base.yaml
+
+experiment:
+  name: fedavg-label-skew
+
+data:
+  partition:
+    kind: label_skew
+    alpha: 0.5

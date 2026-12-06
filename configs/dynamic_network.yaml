@@ -1,0 +1,25 @@
+extends: network_static.yaml
+
+experiment:
+  name: fedavg-dynamic-network
+
+training:
+  rounds: 65
+
+simulation:
+  label: Dynamic-10
+  representative_round: 30
+  dynamics:
+    bandwidth: true
+    compute: true
+  events:
+    - {round: 30, client_id: 0, uplink: low, downlink: low}
+    - {round: 35, client_id: 0, compute: low, load_factor: 2}
+    - {round: 45, client_id: 1, uplink_available: false}
+    - {round: 46, client_id: 1, uplink_available: true}
+    - {round: 47, client_id: 2, downlink_available: false}
+    - {round: 48, client_id: 2, downlink_available: true}
+    - {round: 55, client_id: 0, compute: high, load_factor: 1}
+    - {round: 60, client_id: 0, uplink: upper, downlink: high}
+  participation:
+    - {round: 50, clients: [0, 2, 3, 4, 5, 6, 7, 8, 9]}

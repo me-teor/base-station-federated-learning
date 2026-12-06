@@ -1,0 +1,35 @@
+extends: heterogeneous.yaml
+
+experiment:
+  name: stage4-static-10
+
+training:
+  rounds: 4
+
+simulation:
+  label: Static-10
+  aggregation_time_seconds: 0.05
+  resources:
+    uplink_mbps: {low: 5, medium: 10, upper: 20, high: 50}
+    downlink_mbps: {low: 10, medium: 20, high: 50}
+    compute_multipliers: {low: 1, medium: 2, high: 4}
+    # Median compute_time / local_steps after excluding the first logged round.
+    reference_seconds_per_step: 0.027359517499917274
+    reference_source: stage2-d-iid-e5-s42-20261129T170205Z-8e02e468
+    reference_first_included_round: 2
+    reference_observations: 90
+    fixed_latency_seconds: 0.02
+    failure_timeout_seconds: 2
+    clients:
+      - {uplink: upper, downlink: high, compute: high}
+      - {uplink: high, downlink: high, compute: high}
+      - {uplink: high, downlink: high, compute: high}
+      - {uplink: upper, downlink: medium, compute: medium}
+      - {uplink: medium, downlink: medium, compute: medium}
+      - {uplink: medium, downlink: medium, compute: medium}
+      - {uplink: medium, downlink: low, compute: low}
+      - {uplink: low, downlink: medium, compute: low}
+      - {uplink: low, downlink: low, compute: low}
+      - {uplink: high, downlink: high, compute: low}
+  workload:
+    synthetic_steps: 20

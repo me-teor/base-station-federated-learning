@@ -1,0 +1,10 @@
+extends: non_iid.yaml
+
+experiment:
+  name: fedavg-heterogeneous
+
+simulation:
+  compute:
+    profile: heterogeneous
+  communication:
+    profile: heterogeneous

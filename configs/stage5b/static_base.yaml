@@ -1,0 +1,34 @@
+extends: ../network_static.yaml
+
+experiment:
+  name: stage5b-static-base
+  algorithm: fedavg
+  group: CIFAR-10 / FedEff static
+
+data:
+  train_subset: 960
+  validation_subset: 500
+  download: false
+  partition:
+    kind: iid
+    version: 2
+    alpha: null
+
+training:
+  enabled: true
+  clients: 3
+  rounds: 4
+  local_epochs: 1
+  batch_size: 32
+
+simulation:
+  training_resource_model: true
+  aggregation_time_seconds: 0.05
+  resources:
+    uplink_mbps: {client0: 25, client1: 24, client2: 22, raised: 24.5}
+    downlink_mbps: {client0: 35, client1: 38, client2: 45}
+    fixed_latency_seconds: 0.02
+    clients:
+      - {uplink: client0, downlink: client0, compute: high}
+      - {uplink: client1, downlink: client1, compute: medium}
+      - {uplink: client2, downlink: client2, compute: low}
