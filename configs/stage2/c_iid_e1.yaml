@@ -1,0 +1,11 @@
+extends: ../base.yaml
+experiment:
+  name: stage2-c-iid-e1
+  group: C / IID baseline
+data:
+  train_subset: 1000
+  partition:
+    version: 1
+training:
+  enabled: true
+  rounds: 5

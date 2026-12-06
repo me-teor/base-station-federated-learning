@@ -1,0 +1,46 @@
+# Independent development, audit, and threshold pilot. No official test split.
+data:
+  root: data/raw/cifar10
+  partition_seed: 7113
+  client_count: 10
+  samples_per_client: 500
+  validation_samples: 1000
+  formal_validation_pool: 5000
+  label_skew_alpha: 0.5
+seeds:
+  calibration_development: [7121, 7123]
+  calibration_audit: [7127]
+  pilot: 7129
+  reserved_formal: [7211, 7213, 7219, 7229, 7237]
+training:
+  batch_size: 32
+  learning_rate: 0.01
+  momentum: 0
+  weight_decay: 0
+  max_epochs: 5
+  device: cuda
+  cpu_threads: 2
+calibration:
+  warmup_repeats: 1
+  measured_repeats: 4
+  epoch_endpoints: [1, 3, 5]
+  modes: [M0, MF, MB, MS]
+  subset_samples: 64
+  tail_quantile: 0.95
+  safety_multiplier: 1.20
+  speed_multipliers: {low: 1, medium: 2, high: 4}
+  budget_scales: [0.5, 1.0, 2.0]
+  per_client_monitor_limit_seconds: 0.1
+  old_curve: outputs/simulations/stage6b3a-20261130T103607Z-d7a1/monitor_cost_calibration.csv
+pilot:
+  resource_base: configs/stage6b4/candidate_smoke.yaml
+  opportunities: 4
+  profiles:
+    - {count: 4, uplink: normal, downlink: normal, compute: medium}
+    - {count: 6, uplink: normal, downlink: normal, compute: low}
+  arms: [FedAvg-E1, RA-M0-AVG, RA-MB-Observe-AVG, RB-B2-MB-Observe-NOVA]
+  target_grid: [0.15, 0.20, 0.25, 0.30, 0.35, 0.40]
+  minimum_arms_reached: 3
+  required_arm: FedAvg-E1
+  validation_warmups: 1
+  validation_repeats: 5

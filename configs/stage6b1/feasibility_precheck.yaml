@@ -1,0 +1,28 @@
+# Analytical inputs only. Monitoring curves are deliberately synthetic.
+profiles:
+  weak: ../stage5b/static_base.yaml
+  strong: ../stage4/b_heterogeneous.yaml
+historical_analysis: ../../outputs/simulations/stage5b-20261130T061922Z-abab7eda
+opportunity_id: 1
+samples_per_client: 320
+batch_size: 32
+edf: 0.5
+baseline_epochs: 5
+max_local_epochs: 5
+rho_min: 0.6
+k_max: null
+communication_budget_bytes: 300000000
+accumulated_communication_bytes: 0
+round_deadline_seconds: null
+control_delay_seconds: 0
+shared_control_bytes: 24
+exclusive_control_bytes: 16
+selection_mode: seeded_random
+selection_seed: 42
+monitor_budget_upper_seconds: 0.3
+monitor_cost_status: preliminary
+monitor_curves:
+  M0: null
+  MF: {initial_seconds: 0.03, per_epoch_seconds: 0.02}
+  MB: {initial_seconds: 0.002, per_epoch_seconds: 0.003}
+  MS: {initial_seconds: 0.01, per_epoch_seconds: 0.006}

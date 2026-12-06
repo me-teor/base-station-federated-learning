@@ -1,0 +1,15 @@
+extends: ../base.yaml
+experiment:
+  name: stage2-a-synthetic
+  group: A / Synthetic check
+data:
+  name: synthetic
+  train_subset: 32
+  validation_subset: 20
+  partition:
+    version: 1
+training:
+  enabled: true
+  clients: 2
+  rounds: 2
+  batch_size: 8

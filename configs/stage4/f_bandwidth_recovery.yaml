@@ -1,0 +1,17 @@
+extends: a_identical.yaml
+
+experiment:
+  name: stage4-f-recovery
+
+training:
+  rounds: 65
+
+simulation:
+  label: F Bandwidth changes
+  representative_round: 30
+  plot_round_labels:
+    30: Bandwidth drop
+    60: Bandwidth recovery
+  events:
+    - {round: 30, client_id: 0, uplink: low, downlink: low}
+    - {round: 60, client_id: 0, uplink: medium, downlink: medium}

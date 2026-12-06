@@ -1,0 +1,55 @@
+experiment:
+  name: fedavg-iid-base
+  algorithm: fedavg
+  seed: 42
+  deterministic: true
+
+data:
+  name: cifar10
+  root: data/raw/cifar10
+  download: false
+  partition:
+    kind: iid
+    version: 2
+    alpha: null
+
+model:
+  name: cifar_resnet18
+
+training:
+  enabled: false
+  device: cuda
+  clients: 10
+  rounds: 100
+  local_epochs: 1
+  batch_size: 32
+  num_workers: 0
+  cpu_threads: 2
+  optimizer:
+    name: sgd
+    learning_rate: 0.01
+    momentum: 0.0
+    weight_decay: 0.0
+
+evaluation:
+  metrics: [accuracy, macro_f1, balanced_accuracy, loss]
+  target_accuracy: null
+
+simulation:
+  round_mode: synchronous
+  aggregation_time_seconds: 0.0
+  # Initial synthetic profiles, subject to calibration before formal experiments.
+  compute:
+    profile: homogeneous
+    seconds_per_sgd_step: {high: 0.01, medium: 0.02, low: 0.04}
+  communication:
+    profile: homogeneous
+    uplink_mbps: {high: 100.0, medium: 50.0, low: 10.0}
+    downlink_mbps: {high: 200.0, medium: 100.0, low: 20.0}
+  dynamics:
+    bandwidth: false
+    compute: false
+
+logging:
+  level: INFO
+  output_root: outputs

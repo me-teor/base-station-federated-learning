@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "base-station-fl"
+version = "0.1.0"
+description = "Synchronous federated learning experiments for heterogeneous edge networks"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0.2,<7"]
+
+[project.optional-dependencies]
+ml = ["numpy>=1.26,<3"]
+plots = ["matplotlib>=3.8,<4"]
+
+[project.scripts]
+base-station-fl = "base_station_fl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

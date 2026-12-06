@@ -1,0 +1,16 @@
+extends: ../network_static.yaml
+
+experiment:
+  name: stage4-a-identical
+
+training:
+  clients: 3
+  rounds: 3
+
+simulation:
+  label: A Identical
+  resources:
+    clients:
+      - {uplink: medium, downlink: medium, compute: medium}
+      - {uplink: medium, downlink: medium, compute: medium}
+      - {uplink: medium, downlink: medium, compute: medium}

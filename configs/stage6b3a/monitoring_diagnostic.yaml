@@ -1,0 +1,35 @@
+# Freeze this development protocol before collecting any monitoring measurements.
+data:
+  cifar10_root: data/raw/cifar10
+  split_seed: 260603
+  excluded_server_validation_seeds: [42]
+  clients: 3
+  samples_per_client: 320
+seeds:
+  fit: [31415]
+  calibration: [27182, 16180]
+  audit: [57721]
+training:
+  device: cuda
+  cpu_threads: 2
+  max_epochs: 5
+  batch_size: 32
+  learning_rate: 0.01
+  momentum: 0
+  weight_decay: 0
+  model: cifar_resnet18
+monitoring:
+  batch_size: 32
+  subset_size: 64
+  small_client_fraction: 0.5
+  subset_seed: 53064
+  warmup: 5
+  repeats: 30
+  predictor: {shape: 0.302, drift_prior: 0.118, shrinkage: 2, drift_price: 0.029}
+calibration:
+  resources_config: configs/network_static.yaml
+  tiers_by_client: [high, medium, low]
+  alpha: 0.05
+  minimum_blocks: 20
+  margin_fraction: 0.10
+  margin_seconds: 0.001

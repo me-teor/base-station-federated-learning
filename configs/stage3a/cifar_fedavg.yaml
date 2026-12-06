@@ -1,0 +1,14 @@
+extends: synthetic_fedavg.yaml
+
+experiment:
+  name: stage3a-cifar-fedavg
+  group: CIFAR-10 / Quantity Skew
+
+data:
+  name: cifar10
+  train_subset: 120
+  validation_subset: 500
+
+training:
+  rounds: 3
+  batch_size: 16

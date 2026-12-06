@@ -1,0 +1,53 @@
+# Freeze the complete development design before reading any validation metric.
+base: configs/stage6b4/candidate_smoke.yaml
+seeds: [101, 102, 103]
+accuracy_target: 0.40
+validation_per_client: 20
+samples_per_client: 32
+screening:
+  clients: 10
+  opportunities: 20
+  rb_k_max: 7
+  communication_budget_bytes: 25000000000
+  profile:
+    - {count: 4, uplink: near_fast, downlink: near_fast, compute: medium}
+    - {count: 6, uplink: near_slow, downlink: near_slow, compute: low}
+preflight:
+  overridden_clients:
+    8: {uplink: very_low, downlink: very_low}
+    9: {uplink: very_low, downlink: very_low}
+fixed_work:
+  local_epochs: 3
+fixed_budget:
+  cumulative_seconds: 150.0
+  per_opportunity_seconds: 30.04
+resources:
+  uplink_mbps: {near_fast: 23.935, near_slow: 23.945}
+  downlink_mbps: {near_fast: 23.935, near_slow: 23.945}
+dynamic:
+  seed: 101
+  clients: 3
+  opportunities: 4
+  dirichlet_alpha: 0.5
+  profile:
+    - {uplink: fast, downlink: fast, compute: high}
+    - {uplink: low, downlink: low, compute: medium}
+    - {uplink: very_low, downlink: very_low, compute: low}
+  scenarios:
+    bottleneck_uplink_drop:
+      events: [{round: 2, client_id: 2, uplink: severe}]
+    bottleneck_uplink_recovery:
+      overrides: {2: {uplink: severe}}
+      events: [{round: 2, client_id: 2, uplink: very_low}]
+    non_bottleneck_uplink_improvement:
+      events: [{round: 2, client_id: 0, uplink: improved}]
+    bottleneck_compute_drop:
+      events: [{round: 2, client_id: 2, load_factor: 4}]
+    simultaneous_resource_changes:
+      events:
+        - {round: 2, client_id: 0, uplink: improved}
+        - {round: 2, client_id: 1, downlink: very_low}
+        - {round: 2, client_id: 2, uplink: severe, load_factor: 4}
+        - {round: 4, client_id: 0, uplink: fast}
+        - {round: 4, client_id: 1, downlink: low}
+        - {round: 4, client_id: 2, uplink: very_low, load_factor: 1}

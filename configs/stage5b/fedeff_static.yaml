@@ -1,0 +1,11 @@
+extends: static_base.yaml
+
+experiment:
+  name: stage5b-fedeff-static
+  algorithm: fedeff
+
+fedeff:
+  mode: static
+  baseline_epochs: 5
+  max_local_epochs: 5
+  edf: 0.5

@@ -1,0 +1,14 @@
+extends: ../base.yaml
+experiment:
+  name: stage2-b-cifar-smoke
+  group: B / CIFAR-10 smoke check
+data:
+  download: true
+  train_subset: 128
+  validation_subset: 256
+  partition:
+    version: 1
+training:
+  enabled: true
+  clients: 2
+  rounds: 2

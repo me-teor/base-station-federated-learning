@@ -1,0 +1,20 @@
+extends: ../base.yaml
+
+experiment:
+  name: stage3a-synthetic-fedavg
+  group: Synthetic / Quantity Skew
+
+data:
+  name: synthetic
+  train_subset: 48
+  validation_subset: 20
+  partition:
+    kind: quantity_skew
+    client_weights: [1, 2]
+
+training:
+  enabled: true
+  clients: 2
+  rounds: 2
+  batch_size: 8
+  client_local_epochs: [1, 3]

@@ -1,0 +1,12 @@
+extends: a_identical.yaml
+
+experiment:
+  name: stage4-d-compute
+
+simulation:
+  label: D Compute only
+  resources:
+    clients:
+      - {uplink: medium, downlink: medium, compute: high}
+      - {uplink: medium, downlink: medium, compute: medium}
+      - {uplink: medium, downlink: medium, compute: low}

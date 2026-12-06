@@ -1,0 +1,25 @@
+extends: ../network_static.yaml
+
+experiment:
+  name: stage4-replay-fedstop
+
+training:
+  clients: 2
+  rounds: 3
+  batch_size: 16
+
+data:
+  partition:
+    kind: quantity_skew
+    alpha: null
+    client_weights: [1, 2]
+
+simulation:
+  label: FedStop replay
+  resources:
+    clients:
+      - {uplink: high, downlink: high, compute: high}
+      - {uplink: medium, downlink: medium, compute: medium}
+  workload:
+    synthetic_steps: null
+    replay_dir: outputs/logs/stage3b-cifar-fedstop-emax5-s42-20261129T182007Z-0332069e

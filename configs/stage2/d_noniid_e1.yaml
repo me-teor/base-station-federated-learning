@@ -1,0 +1,8 @@
+extends: d_iid_e1.yaml
+experiment:
+  name: stage2-d-noniid-e1
+  group: D / Joint Skew (Dirichlet alpha=0.5)
+data:
+  partition:
+    kind: joint_skew
+    alpha: 0.5

@@ -1,0 +1,5 @@
+extends: c_iid_e1.yaml
+experiment:
+  name: stage2-c-iid-e3
+training:
+  local_epochs: 3

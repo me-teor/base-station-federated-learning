@@ -1,0 +1,4 @@
+extends: static_base.yaml
+
+experiment:
+  name: stage5b-fedavg-e1

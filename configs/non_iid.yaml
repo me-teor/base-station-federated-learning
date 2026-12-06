@@ -1,0 +1,9 @@
+extends: base.yaml
+
+experiment:
+  name: fedavg-non-iid
+
+data:
+  partition:
+    kind: joint_skew
+    alpha: 0.5
